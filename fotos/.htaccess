@@ -1,0 +1,12 @@
+# Página de fotos fora da estrutura do site: sem link, sem sitemap, sem indexação.
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive, noimageindex"
+</IfModule>
+
+<FilesMatch "\.zip$">
+  <IfModule mod_headers.c>
+    Header set Content-Disposition "attachment"
+  </IfModule>
+</FilesMatch>

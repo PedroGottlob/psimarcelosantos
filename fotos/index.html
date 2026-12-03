@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Indaiá Home Club · Apto 56, Torre 3 · Fotos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#fff; --ink:#1d2329; --muted:#6b7680;
+    --line:#e1e5ea; --band:#4a4643; --accent:#5468b8; --accent-ink:#fff;
+    --star:#e8b931;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Mulish',system-ui,sans-serif; -webkit-font-smoothing:antialiased;}
+  img{display:block; max-width:100%; height:auto;}
+  button{font:inherit; cursor:pointer;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+
+  /* faixa do título */
+  .band{background:var(--band); color:#fff; padding:34px 0 26px;}
+  .band h1{margin:0; font-size:clamp(26px,4vw,40px); font-weight:700; letter-spacing:.01em;}
+  .band p{margin:6px 0 18px; color:#d9d4cf; font-weight:600;}
+  .band .actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:8px; border:0; border-radius:6px; padding:10px 16px;
+       background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:14px; text-decoration:none;}
+  .btn:hover{filter:brightness(1.08);}
+  .btn.ghost{background:rgba(255,255,255,.12);}
+  .btn svg{width:18px; height:18px;}
+
+  /* barra de ferramentas */
+  .toolbar{display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+           margin:34px 0 18px; padding-bottom:10px; border-bottom:1px solid var(--line);}
+  .toolbar h2{margin:0; font-size:24px; font-weight:700;}
+  .toolbar h2 small{font-size:13px; font-weight:600; color:var(--muted); margin-left:8px;}
+  .tools{display:flex; align-items:center; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:14px;}
+  .tools label{display:flex; align-items:center; gap:10px;}
+  .tools input[type=range]{width:150px; accent-color:var(--accent);}
+  .chip{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 12px; color:var(--ink); font-size:13px; font-weight:600;}
+  .chip[aria-pressed=true]{background:var(--star); border-color:var(--star);}
+
+  /* grade */
+  .grid{--size:280px; display:grid; grid-template-columns:repeat(auto-fill,minmax(var(--size),1fr)); gap:26px 22px; padding-bottom:60px;}
+  .item{margin:0;}
+  .card{position:relative; background:var(--card); padding:8px; border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .card .num{position:absolute; top:-10px; left:-6px; z-index:2; min-width:30px; padding:1px 9px; border-radius:999px;
+             background:#fff; border:1px solid var(--line); font-size:13px; font-weight:700; text-align:center; color:var(--muted);}
+  .card .ph{display:block; width:100%; aspect-ratio:3/2; overflow:hidden; background:#e9ecef; border:0; padding:0;}
+  .card .ph img{width:100%; height:100%; object-fit:cover; transition:transform .35s;}
+  .card:hover .ph img{transform:scale(1.03);}
+  .card .icons{position:absolute; right:14px; bottom:14px; display:flex; gap:6px;}
+  .icon{width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:4px;
+        background:rgba(30,30,30,.55); color:#fff; text-decoration:none;}
+  .icon:hover{background:rgba(30,30,30,.8);}
+  .icon svg{width:19px; height:19px;}
+  .icon.fav[aria-pressed=true]{color:var(--star);}
+  .icon.fav[aria-pressed=true] svg{fill:currentColor;}
+  .item figcaption{margin:8px 6px 0; font-size:17px; color:var(--muted); letter-spacing:.02em;}
+  .grid.only-favs .item:not(.is-fav){display:none;}
+  .empty{display:none; color:var(--muted); padding:20px 0 60px;}
+  .grid.only-favs:not(:has(.is-fav)) + .empty{display:block;}
+
+  /* visualizador */
+  .lb{position:fixed; inset:0; z-index:50; background:rgba(12,14,16,.94); display:none; flex-direction:column;}
+  .lb.open{display:flex;}
+  .lb-top{display:flex; align-items:center; justify-content:space-between; padding:14px 18px; color:#ddd; font-size:14px; gap:12px;}
+  .lb-top .lb-actions{display:flex; gap:8px;}
+  .lb-stage{flex:1; position:relative; display:flex; align-items:center; justify-content:center; min-height:0; padding:0 64px 24px;}
+  .lb-stage img{max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 10px 40px rgba(0,0,0,.5);}
+  .lb-nav{position:absolute; top:50%; transform:translateY(-50%); width:48px; height:64px; border:0; border-radius:6px;
+          background:rgba(255,255,255,.08); color:#fff; display:grid; place-items:center;}
+  .lb-nav:hover{background:rgba(255,255,255,.18);}
+  .lb-nav svg{width:26px; height:26px;}
+  .lb-prev{left:10px;} .lb-next{right:10px;}
+
+  @media (max-width:640px){
+    .wrap{padding:0 16px;}
+    .grid{--size:150px !important; gap:20px 12px;}
+    .item figcaption{font-size:14px;}
+    .tools label{display:none;}
+    .lb-stage{padding:0 8px 16px;}
+    .lb-nav{width:40px; height:52px; background:rgba(0,0,0,.35);}
+  }
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="wrap">
+    <h1>Indaiá Home Club · Apto 56, Torre 3</h1>
+    <p>Bertioga, SP</p>
+    <div class="actions">
+      <a class="btn" href="/fotos/indaia-home-club-fotos.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        Baixar todas as fotos
+      </a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="toolbar">
+    <h2>Fotos <small id="count"></small></h2>
+    <div class="tools">
+      <button class="chip" id="onlyFavs" aria-pressed="false">★ Só favoritas</button>
+      <label>Tamanho <input type="range" id="size" min="180" max="440" value="280"></label>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty">Nenhuma favorita ainda. Toque na estrela de uma foto para marcar.</p>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visualizar foto">
+  <div class="lb-top">
+    <span id="lbCaption"></span>
+    <div class="lb-actions">
+      <a class="btn ghost" id="lbDownload" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        Baixar
+      </a>
+      <button class="btn ghost" id="lbClose" aria-label="Fechar">✕</button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</div>
+
+<script>
+const PHOTOS = [{"n":1,"file":"01-DSC05533","label":"DSC05533"},{"n":2,"file":"02-DSC05562","label":"DSC05562"},{"n":3,"file":"03-DSC05451","label":"DSC05451"},{"n":4,"file":"04-DSC04679","label":"DSC04679"},{"n":5,"file":"05-DSC04570","label":"DSC04570"},{"n":6,"file":"06-DSC04565","label":"DSC04565"},{"n":7,"file":"07-DSC04588","label":"DSC04588"},{"n":8,"file":"08-DSC04749","label":"DSC04749"},{"n":9,"file":"09-DSC05471","label":"DSC05471"},{"n":10,"file":"10-DSC05478","label":"DSC05478"},{"n":11,"file":"11-DSC04617","label":"DSC04617"},{"n":12,"file":"12-DSC04606","label":"DSC04606"},{"n":13,"file":"13-DSC04654","label":"DSC04654"},{"n":14,"file":"14-DSC05434","label":"DSC05434"},{"n":15,"file":"15-DSC04659","label":"DSC04659"},{"n":16,"file":"16-DSC05423","label":"DSC05423"},{"n":17,"file":"17-DSC05417","label":"DSC05417"},{"n":18,"file":"18-DSC05430","label":"DSC05430"},{"n":19,"file":"19-DSC05404","label":"DSC05404"},{"n":20,"file":"20-DSC05512","label":"DSC05512"},{"n":21,"file":"21-DSC04714","label":"DSC04714"},{"n":22,"file":"22-DSC04685","label":"DSC04685"},{"n":23,"file":"23-DSC05497","label":"DSC05497"},{"n":24,"file":"24-DSC04736","label":"DSC04736"},{"n":25,"file":"25-DSC04731","label":"DSC04731"},{"n":26,"file":"26-DSC04744","label":"DSC04744"},{"n":27,"file":"27-DJI_0467","label":"DJI_0467"},{"n":28,"file":"28-DJI_0608","label":"DJI_0608"},{"n":29,"file":"29-DJI_0614","label":"DJI_0614"},{"n":30,"file":"30-DSC03672","label":"DSC03672"},{"n":31,"file":"31-DJI_20250409093539_0136_D","label":"DJI_20250409093539_0136_D"},{"n":32,"file":"32-DSC01465","label":"DSC01465"},{"n":33,"file":"33-DSC01472","label":"DSC01472"},{"n":34,"file":"34-DSC01489","label":"DSC01489"},{"n":35,"file":"35-DSC01493","label":"DSC01493"},{"n":36,"file":"36-DSC01497","label":"DSC01497"},{"n":37,"file":"37-DSC01507","label":"DSC01507"},{"n":38,"file":"38-DSC01526","label":"DSC01526"},{"n":39,"file":"39-DSC01511","label":"DSC01511"},{"n":40,"file":"40-DSC01519","label":"DSC01519"},{"n":41,"file":"41-DSC01534","label":"DSC01534"},{"n":42,"file":"42-DSC01530","label":"DSC01530"},{"n":43,"file":"43-DSC01550","label":"DSC01550"},{"n":44,"file":"44-DJI_20250409093745-_0141_D","label":"DJI_20250409093745-_0141_D"},{"n":45,"file":"45-DSC02834","label":"DSC02834"},{"n":46,"file":"46-DSC02843","label":"DSC02843"},{"n":47,"file":"47-DSC02771","label":"DSC02771"},{"n":48,"file":"48-DSC02786","label":"DSC02786"},{"n":49,"file":"49-DSC02791","label":"DSC02791"},{"n":50,"file":"50-DSC02795","label":"DSC02795"},{"n":51,"file":"51-DSC02799","label":"DSC02799"},{"n":52,"file":"52-DSC02815","label":"DSC02815"},{"n":53,"file":"53-DSC02820","label":"DSC02820"},{"n":54,"file":"54-DSC02825","label":"DSC02825"},{"n":55,"file":"55-DSC07984","label":"DSC07984"},{"n":56,"file":"56-DSC07977","label":"DSC07977"},{"n":57,"file":"57-DSC01557","label":"DSC01557"},{"n":58,"file":"58-DSC01568","label":"DSC01568"},{"n":59,"file":"59-DSC01563","label":"DSC01563"},{"n":60,"file":"60-DJI_0488","label":"DJI_0488"},{"n":61,"file":"61-DJI_0487","label":"DJI_0487"},{"n":62,"file":"62-DJI_0478","label":"DJI_0478"},{"n":63,"file":"63-DJI_0477","label":"DJI_0477"},{"n":64,"file":"64-DSC03603","label":"DSC03603"},{"n":65,"file":"65-DSC03611","label":"DSC03611"},{"n":66,"file":"66-DSC03628","label":"DSC03628"}];
+
+const BASE = '/fotos/img/';
+const grid = document.getElementById('grid');
+const FAV_KEY = 'fotos-indaia-favs';
+let favs;
+try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch { favs = new Set(); }
+const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch {} };
+
+const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>';
+const eyeSvg  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+grid.innerHTML = PHOTOS.map((p, i) => `
+  <figure class="item${favs.has(p.file) ? ' is-fav' : ''}" data-i="${i}">
+    <div class="card">
+      <span class="num">${p.n}</span>
+      <button class="ph" data-open aria-label="Ver foto ${p.n}">
+        <img src="${BASE}thumb/${p.file}.webp" alt="Foto ${p.n} · ${p.label}" loading="${i < 9 ? 'eager' : 'lazy'}" width="800" height="533">
+      </button>
+      <div class="icons">
+        <button class="icon fav" data-fav aria-label="Favoritar" aria-pressed="${favs.has(p.file)}">${starSvg}</button>
+        <button class="icon" data-open aria-label="Ver em tamanho grande">${eyeSvg}</button>
+      </div>
+    </div>
+    <figcaption>${p.label}</figcaption>
+  </figure>`).join('');
+
+const countEl = document.getElementById('count');
+const updateCount = () => { countEl.textContent = `${PHOTOS.length} fotos` + (favs.size ? ` · ${favs.size} favorita${favs.size > 1 ? 's' : ''}` : ''); };
+updateCount();
+
+grid.addEventListener('click', e => {
+  const item = e.target.closest('.item'); if (!item) return;
+  const i = +item.dataset.i;
+  if (e.target.closest('[data-fav]')) {
+    const btn = e.target.closest('[data-fav]'), f = PHOTOS[i].file;
+    favs.has(f) ? favs.delete(f) : favs.add(f);
+    const on = favs.has(f);
+    btn.setAttribute('aria-pressed', on); item.classList.toggle('is-fav', on);
+    saveFavs(); updateCount();
+  } else if (e.target.closest('[data-open]')) open(i);
+});
+
+document.getElementById('size').addEventListener('input', e => grid.style.setProperty('--size', e.target.value + 'px'));
+const onlyBtn = document.getElementById('onlyFavs');
+onlyBtn.addEventListener('click', () => {
+  const on = onlyBtn.getAttribute('aria-pressed') !== 'true';
+  onlyBtn.setAttribute('aria-pressed', on); grid.classList.toggle('only-favs', on);
+});
+
+/* visualizador */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCaption'), lbDl = document.getElementById('lbDownload');
+let cur = 0;
+function visible() { return PHOTOS.map((p, i) => i).filter(i => !grid.classList.contains('only-favs') || favs.has(PHOTOS[i].file)); }
+function show(i) {
+  cur = i; const p = PHOTOS[i];
+  lbImg.src = `${BASE}full/${p.file}.jpg`; lbImg.alt = `Foto ${p.n} · ${p.label}`;
+  lbCap.textContent = `${p.n} / ${PHOTOS.length} · ${p.label}`;
+  lbDl.href = `${BASE}full/${p.file}.jpg`; lbDl.setAttribute('download', `${p.file}.jpg`);
+  const v = visible(), k = v.indexOf(i);
+  [v[k - 1], v[k + 1]].forEach(j => { if (j != null) new Image().src = `${BASE}full/${PHOTOS[j].file}.jpg`; });
+}
+function open(i) { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function close() { lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); }
+function step(d) { const v = visible(), k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); }
+document.getElementById('lbClose').onclick = close;
+document.getElementById('lbPrev').onclick = () => step(-1);
+document.getElementById('lbNext').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+});
+let tx = null;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
+</script>
+</body>
+</html>
