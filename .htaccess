@@ -36,3 +36,6 @@ ErrorDocument 404 /404.html
 <FilesMatch "\.md$">
   Require all denied
 </FilesMatch>
+
+# bloqueia acesso publico a pasta .git e arquivos do git (deploy da Hostinger via Git)
+RedirectMatch 404 /\.git
