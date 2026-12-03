@@ -64,6 +64,17 @@
   .empty{display:none; color:var(--muted); padding:20px 0 60px;}
   .grid.only-favs:not(:has(.is-fav)) + .empty{display:block;}
 
+
+  /* vídeos */
+  .videos{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:26px 22px; margin-bottom:10px;}
+  .vcard{background:var(--card); padding:8px; border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,.08); margin:0;}
+  .vcard video{display:block; width:100%; aspect-ratio:16/9; background:#000; object-fit:contain;}
+  .vcard figcaption{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 4px 2px; font-size:15px; font-weight:600;}
+  .vcard figcaption span small{display:block; font-weight:600; font-size:12px; color:var(--muted);}
+  .dl{display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-weight:700; font-size:13px; text-decoration:none; white-space:nowrap;}
+  .dl svg{width:16px; height:16px;}
+  @media (max-width:640px){ .videos{grid-template-columns:1fr;} }
+
   /* visualizador */
   .lb{position:fixed; inset:0; z-index:50; background:rgba(12,14,16,.94); display:none; flex-direction:column;}
   .lb.open{display:flex;}
@@ -103,6 +114,24 @@
 </section>
 
 <main class="wrap">
+  <div class="toolbar">
+    <h2>Vídeos <small>3 vídeos</small></h2>
+  </div>
+  <div class="videos">
+    <figure class="vcard">
+      <video controls playsinline preload="none" poster="/fotos/video/01-video-indaia-home-club.webp"><source src="/fotos/video/01-video-indaia-home-club.mp4" type="video/mp4"></video>
+      <figcaption><span>Vídeo do imóvel<small>1:17 · horizontal</small></span><a class="dl" href="/fotos/video/01-video-indaia-home-club.mp4" download="01-video-indaia-home-club.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg> Baixar</a></figcaption>
+    </figure>
+    <figure class="vcard">
+      <video controls playsinline preload="none" poster="/fotos/video/02-slideshow-horizontal.webp"><source src="/fotos/video/02-slideshow-horizontal.mp4" type="video/mp4"></video>
+      <figcaption><span>Slideshow<small>3:05 · horizontal</small></span><a class="dl" href="/fotos/video/02-slideshow-horizontal.mp4" download="02-slideshow-horizontal.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg> Baixar</a></figcaption>
+    </figure>
+    <figure class="vcard">
+      <video controls playsinline preload="none" poster="/fotos/video/03-slideshow-quadrado.webp"><source src="/fotos/video/03-slideshow-quadrado.mp4" type="video/mp4"></video>
+      <figcaption><span>Slideshow para redes<small>1:15 · quadrado</small></span><a class="dl" href="/fotos/video/03-slideshow-quadrado.mp4" download="03-slideshow-quadrado.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg> Baixar</a></figcaption>
+    </figure>
+  </div>
+
   <div class="toolbar">
     <h2>Fotos <small id="count"></small></h2>
     <div class="tools">
@@ -210,6 +239,7 @@ document.addEventListener('keydown', e => {
 let tx = null;
 lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
+document.addEventListener('play', e => { document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }); }, true);
 </script>
 </body>
 </html>
