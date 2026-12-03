@@ -65,8 +65,12 @@
   .grid.only-favs:not(:has(.is-fav)) + .empty{display:block;}
 
 
+  .tour{background:var(--card); padding:8px; border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,.08); margin-bottom:10px;}
+  .tour iframe{display:block; width:100%; aspect-ratio:16/9; border:0; background:#000;}
+  @media (max-width:640px){ .tour iframe{aspect-ratio:4/5;} }
+
   /* vídeos */
-  .videos{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:26px 22px; margin-bottom:10px;}
+  .videos{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:26px 22px; margin-bottom:10px;}
   .vcard{background:var(--card); padding:8px; border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,.08); margin:0;}
   .vcard video{display:block; width:100%; aspect-ratio:16/9; background:#000; object-fit:contain;}
   .vcard figcaption{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 4px 2px; font-size:15px; font-weight:600;}
@@ -115,16 +119,20 @@
 
 <main class="wrap">
   <div class="toolbar">
-    <h2>Vídeos <small>3 vídeos</small></h2>
+    <h2>Tour virtual 3D</h2>
+    <a class="dl" href="https://my.matterport.com/show/?m=jwMQhNf8yQp" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+  </div>
+  <div class="tour">
+    <iframe src="https://my.matterport.com/show/?m=jwMQhNf8yQp&amp;play=0&amp;qs=1" title="Tour virtual 3D do Indaiá Home Club, apto 56, torre 3" allow="xr-spatial-tracking; fullscreen" allowfullscreen loading="lazy"></iframe>
+  </div>
+
+  <div class="toolbar">
+    <h2>Vídeos <small>2 vídeos</small></h2>
   </div>
   <div class="videos">
     <figure class="vcard">
       <video controls playsinline preload="none" poster="/fotos/video/01-video-indaia-home-club.webp"><source src="/fotos/video/01-video-indaia-home-club.mp4" type="video/mp4"></video>
       <figcaption><span>Vídeo do imóvel<small>1:17 · horizontal</small></span><a class="dl" href="/fotos/video/01-video-indaia-home-club.mp4" download="01-video-indaia-home-club.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg> Baixar</a></figcaption>
-    </figure>
-    <figure class="vcard">
-      <video controls playsinline preload="none" poster="/fotos/video/02-slideshow-horizontal.webp"><source src="/fotos/video/02-slideshow-horizontal.mp4" type="video/mp4"></video>
-      <figcaption><span>Slideshow<small>3:05 · horizontal</small></span><a class="dl" href="/fotos/video/02-slideshow-horizontal.mp4" download="02-slideshow-horizontal.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg> Baixar</a></figcaption>
     </figure>
     <figure class="vcard">
       <video controls playsinline preload="none" poster="/fotos/video/03-slideshow-quadrado.webp"><source src="/fotos/video/03-slideshow-quadrado.mp4" type="video/mp4"></video>
